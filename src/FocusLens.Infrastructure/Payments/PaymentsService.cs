@@ -33,9 +33,9 @@ internal sealed class PaymentsService(
         int amount = (request.Plan, request.Term) switch
         {
             (PaidPlan.Plus, BillingTerm.Monthly) => 14900,
-            (PaidPlan.Family, BillingTerm.Monthly) => 29900,
+            (PaidPlan.Family, BillingTerm.Monthly) => 24900,
             (PaidPlan.Plus, BillingTerm.Yearly) => 143040,
-            (PaidPlan.Family, BillingTerm.Yearly) => 287040,
+            (PaidPlan.Family, BillingTerm.Yearly) => 239040,
             _ => 0
         };
         if (amount == 0)

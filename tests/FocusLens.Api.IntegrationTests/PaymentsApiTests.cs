@@ -70,7 +70,7 @@ public sealed class PaymentsApiTests
         using HttpClient anonymous = factory.CreateClient();
         Assert.Equal(HttpStatusCode.BadRequest,
             (await SendCallback(anonymous, 14900, paid: true, signature: new string('0', 128))).StatusCode);
-        Assert.Equal(HttpStatusCode.BadRequest, (await SendCallback(anonymous, 29900, paid: true)).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await SendCallback(anonymous, 24900, paid: true)).StatusCode);
         Assert.Equal(HttpStatusCode.NoContent, (await SendCallback(anonymous, 14900, paid: false, pending: true)).StatusCode);
         Assert.Equal(PaymentStatus.Pending, (await GetCheckout(client, id)).Status);
         Assert.Equal(HttpStatusCode.NoContent, (await SendCallback(anonymous, 14900, paid: false)).StatusCode);
@@ -125,11 +125,11 @@ public sealed class PaymentsApiTests
         Assert.Equal(HttpStatusCode.OK, family.StatusCode);
         CheckoutResponse checkout = (await family.Content.ReadFromJsonAsync<CheckoutResponse>(JsonOptions))!;
         Assert.Equal([child.Id], checkout.StudentIds);
-        Assert.Equal(287040, checkout.AmountPiasters);
+        Assert.Equal(239040, checkout.AmountPiasters);
         Assert.Equal(102, paymob.Body.GetProperty("payment_methods")[0].GetInt32());
 
         using HttpClient anonymous = factory.CreateClient();
-        Assert.Equal(HttpStatusCode.NoContent, (await SendCallback(anonymous, 287040, paid: true, wallet: true)).StatusCode);
+        Assert.Equal(HttpStatusCode.NoContent, (await SendCallback(anonymous, 239040, paid: true, wallet: true)).StatusCode);
         Assert.Equal(PaymentStatus.Paid, (await GetCheckout(parentClient, request.CheckoutId)).Status);
 
         StartCheckoutRequest parentPlus = request with
@@ -234,9 +234,9 @@ public sealed class PaymentsApiTests
         Assert.Null(pending.LastPayment);
         Assert.Equal(PaymentStatus.Pending, pending.OpenCheckout?.Status);
         using HttpClient webhook = factory.CreateClient();
-        Assert.Equal(HttpStatusCode.NoContent, (await SendCallback(webhook, 29900, paid: false)).StatusCode);
+        Assert.Equal(HttpStatusCode.NoContent, (await SendCallback(webhook, 24900, paid: false)).StatusCode);
         Assert.Equal(BillingStatus.PaymentFailed, (await ReadBilling()).Status);
-        Assert.Equal(HttpStatusCode.NoContent, (await SendCallback(webhook, 29900, paid: true)).StatusCode);
+        Assert.Equal(HttpStatusCode.NoContent, (await SendCallback(webhook, 24900, paid: true)).StatusCode);
 
         BillingOverview active = await ReadBilling();
         Assert.Equal(BillingStatus.Active, active.Status);
